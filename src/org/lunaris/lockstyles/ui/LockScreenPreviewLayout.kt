@@ -55,8 +55,6 @@ internal fun LockScreenPreviewLayout(
         }
         resolver.registerContentObserver(
             Settings.System.getUriFor(Settings.System.WALLPAPER_ZOOM_ENABLED), false, observer)
-        resolver.registerContentObserver(
-            Settings.System.getUriFor(Settings.System.LOCKSCREEN_WALLPAPER_ZOOM_ENABLED), false, observer)
         resolver.registerContentObserver(ClockPreviewGeometry.URI, false, observer)
         CustomClocks.refreshPreviewWallpaperZoom(context)
         onDispose { resolver.unregisterContentObserver(observer) }
