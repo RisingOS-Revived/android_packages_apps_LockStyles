@@ -19,9 +19,12 @@ import android.opengl.GLUtils
 import android.util.Log
 import android.view.Surface
 import org.lunaris.lockstyles.R
+import java.io.File
+import java.io.FileOutputStream
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import java.nio.FloatBuffer
+import java.security.MessageDigest
 import java.util.Random
 import kotlin.math.max
 import kotlin.math.min
@@ -337,7 +340,7 @@ class GalleryEffectRenderer(private val context: Context) {
     /** The cut-out's alpha as white on black, in the red channel the shaders read. */
     private fun subjectMask(path: String): Bitmap? {
         val cutout = try {
-            BitmapFactory.decodeFile(path)
+            decodeDepthSubject(path)
         } catch (e: RuntimeException) {
             Log.w(TAG, "Could not read the depth subject", e)
             null
@@ -355,6 +358,38 @@ class GalleryEffectRenderer(private val context: Context) {
             canvas.drawColor(Color.BLACK)
             GalleryRenderer.drawCentreCrop(canvas, cutout, width.toFloat(), height.toFloat(), paint)
         }
+    }
+
+    private fun decodeDepthSubject(path: String): Bitmap? {
+        val cacheDir = File(context.createDeviceProtectedStorageContext().filesDir, "depth_cache")
+        val key = MessageDigest.getInstance("SHA-256")
+            .digest(path.toByteArray()).joinToString("") { "%02x".format(it) }
+        val cachedFile = File(cacheDir, "$key.png")
+        val direct = BitmapFactory.decodeFile(path)
+        if (direct != null) {
+            runCatching {
+                cacheDir.mkdirs()
+                val source = File(path)
+                val metaFile = File(cacheDir, "$key.id")
+                val meta = "${source.length()}:${source.lastModified()}"
+                if (!cachedFile.isFile || !metaFile.isFile || metaFile.readText() != meta) {
+                    val tmp = File(cacheDir, "$key.tmp")
+                    FileOutputStream(tmp).use { out ->
+                        check(direct.compress(Bitmap.CompressFormat.PNG, 100, out))
+                    }
+                    if (tmp.renameTo(cachedFile)) metaFile.writeText(meta) else tmp.delete()
+                }
+                cacheDir.listFiles { _, name -> name.endsWith(".png") }
+                    ?.sortedByDescending { it.lastModified() }
+                    ?.drop(2)
+                    ?.forEach { old ->
+                        old.delete()
+                        File(cacheDir, old.name.replace(".png", ".id")).delete()
+                    }
+            }
+            return direct
+        }
+        return if (cachedFile.isFile) BitmapFactory.decodeFile(cachedFile.absolutePath) else null
     }
 
     private fun upload(id: Int, bitmap: Bitmap) {

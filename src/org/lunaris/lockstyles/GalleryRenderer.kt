@@ -372,12 +372,13 @@ object GalleryRenderer {
                     android.util.Size(maxSide, maxSide), null)
             }.getOrNull()?.also { photoCache.put(key, it) }
         }
+        val resolved = GalleryStore.resolvePhotoPath(context, path)
         val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
-        BitmapFactory.decodeFile(path, bounds)
+        BitmapFactory.decodeFile(resolved, bounds)
         if (bounds.outWidth <= 0) return null
         var sample = 1
         while (max(bounds.outWidth, bounds.outHeight) / (sample * 2) >= maxSide) sample *= 2
-        val bitmap = BitmapFactory.decodeFile(path,
+        val bitmap = BitmapFactory.decodeFile(resolved,
             BitmapFactory.Options().apply { inSampleSize = sample }) ?: return null
         photoCache.put(key, bitmap)
         return bitmap

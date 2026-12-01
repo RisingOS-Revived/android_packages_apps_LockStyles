@@ -9,6 +9,7 @@ import android.graphics.Bitmap
 import android.graphics.ImageDecoder
 import android.net.Uri
 import android.os.ParcelFileDescriptor
+import android.os.UserManager
 import android.provider.OpenableColumns
 import android.provider.Settings
 import android.util.Log
@@ -23,11 +24,31 @@ object AodAvatar {
     private const val DIRECTORY = "aod_avatar"
     private val FILE_NAME = Regex("[a-f0-9-]{36}\\.png")
 
+    private fun directory(context: Context): File {
+        val deDir = File(context.createDeviceProtectedStorageContext().filesDir, DIRECTORY)
+        val userManager = context.getSystemService(UserManager::class.java)
+        if (userManager == null || userManager.isUserUnlocked) {
+            val ceDir = File(context.filesDir, DIRECTORY)
+            if (ceDir.isDirectory) {
+                deDir.mkdirs()
+                ceDir.listFiles()?.forEach { src ->
+                    if (src.isFile && FILE_NAME.matches(src.name)) {
+                        val dst = File(deDir, src.name)
+                        if (!dst.exists() || dst.length() == 0L) {
+                            runCatching { src.copyTo(dst, overwrite = true) }
+                        }
+                    }
+                }
+            }
+        }
+        return deDir
+    }
+
     @Synchronized
     fun save(context: Context, source: Uri): String? {
         var output: File? = null
         return try {
-            val directory = File(context.filesDir, DIRECTORY)
+            val directory = directory(context)
             check(directory.isDirectory || directory.mkdirs())
             val file = File(directory, "${UUID.randomUUID()}.png")
             output = file
@@ -58,7 +79,7 @@ object AodAvatar {
     fun clear(context: Context) {
         Keys.AOD_IMAGE.write(context, false)
         if (Settings.System.putString(context.contentResolver, Keys.AOD_IMAGE_URI.key, null)) {
-            File(context.filesDir, DIRECTORY).listFiles()?.forEach { it.delete() }
+            directory(context).listFiles()?.forEach { it.delete() }
         }
     }
 
@@ -77,7 +98,7 @@ object AodAvatar {
     fun file(context: Context, uri: Uri): File {
         val name = uri.pathSegments.singleOrNull()
         if (name == null || !FILE_NAME.matches(name)) throw FileNotFoundException("Invalid avatar")
-        return File(File(context.filesDir, DIRECTORY), name)
+        return File(directory(context), name)
     }
 }
 
