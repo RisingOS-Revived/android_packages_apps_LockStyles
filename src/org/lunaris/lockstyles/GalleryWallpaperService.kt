@@ -1,6 +1,10 @@
 package org.lunaris.lockstyles
 
 import android.app.WallpaperManager
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
 import android.database.ContentObserver
 import android.net.Uri
 import android.os.Bundle
@@ -27,6 +31,17 @@ class GalleryWallpaperService : WallpaperService() {
         private val weatherObserver = object : ContentObserver(handler) {
             override fun onChange(selfChange: Boolean) = refreshWeather()
         }
+        private val unlockReceiver = object : BroadcastReceiver() {
+            override fun onReceive(context: Context, intent: Intent) {
+                if (intent.action == Intent.ACTION_USER_UNLOCKED) {
+                    handler.post {
+                        store.migrateOnUnlock()
+                        refreshWeather()
+                        draw()
+                    }
+                }
+            }
+        }
         private var visible = false
         private var weather: GalleryWeather.Snapshot? = null
         private var width = 0
@@ -43,12 +58,14 @@ class GalleryWallpaperService : WallpaperService() {
             super.onCreate(surfaceHolder)
             store.addListener(onStoreChanged)
             contentResolver.registerContentObserver(WEATHER_URI, true, weatherObserver)
+            registerReceiver(unlockReceiver, IntentFilter(Intent.ACTION_USER_UNLOCKED), RECEIVER_NOT_EXPORTED)
             refreshWeather()
         }
 
         override fun onDestroy() {
             store.removeListener(onStoreChanged)
             contentResolver.unregisterContentObserver(weatherObserver)
+            unregisterReceiver(unlockReceiver)
             handler.removeCallbacksAndMessages(null)
             thread.quitSafely()
             super.onDestroy()

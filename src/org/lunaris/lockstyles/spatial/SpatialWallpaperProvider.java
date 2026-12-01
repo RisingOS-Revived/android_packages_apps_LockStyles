@@ -62,17 +62,15 @@ public final class SpatialWallpaperProvider extends ContentProvider {
                     || Math.abs((long) x) > 1000 || Math.abs((long) y) > 1000) {
                 throw new IOException("Invalid spatial viewport");
             }
-            File subjectFile = new File(subject).getCanonicalFile();
-            if (!subjectFile.isFile()) throw new IOException("Subject file missing");
-            String identity = "|scene-v3|" + subjectFile.length() + "|" + subjectFile.lastModified();
-            String key = digest(SpatialWallpaperScene.request(subjectFile.getPath(), wallpaper,
-                    width, height, density, x, y).toString() + identity);
-            String base = digest(SpatialWallpaperScene.request(subjectFile.getPath(), wallpaper,
-                    width, height, density, 0, 0).toString() + identity);
+            SubjectSource source = resolveSubject(subject);
+            String key = digest(SpatialWallpaperScene.request(source.logicalPath, wallpaper,
+                    width, height, density, x, y).toString() + source.identity);
+            String base = digest(SpatialWallpaperScene.request(source.logicalPath, wallpaper,
+                    width, height, density, 0, 0).toString() + source.identity);
             ParcelFileDescriptor[] pipe = ParcelFileDescriptor.createReliablePipe();
             try {
                 PipeTask task = new PipeTask(pipe[1], () -> prepare(pipe[1], key, base,
-                        subjectFile.getPath(), wallpaper, width, height, density, x, y));
+                        source.filePath, wallpaper, width, height, density, x, y));
                 synchronized (worker) {
                     for (Runnable queued : worker.getQueue()) {
                         if (queued instanceof PipeTask && ((PipeTask) queued).canceled()) {
@@ -182,6 +180,80 @@ public final class SpatialWallpaperProvider extends ContentProvider {
             try {
                 pipe.close();
             } catch (IOException ignored) { }
+        }
+    }
+
+    private static final class SubjectSource {
+        final String logicalPath;
+        final String filePath;
+        final String identity;
+
+        SubjectSource(String logicalPath, String filePath, String identity) {
+            this.logicalPath = logicalPath;
+            this.filePath = filePath;
+            this.identity = identity;
+        }
+    }
+
+    private SubjectSource resolveSubject(String subject) throws IOException {
+        File canonical = new File(subject).getCanonicalFile();
+        File directory = new File(storage.getCacheDir(), "spatial-scenes-v3");
+        String subjectHash = digest(canonical.getPath());
+        File cachedSubject = new File(directory, "subject-" + subjectHash + ".png");
+        File cachedMeta = new File(directory, "subject-" + subjectHash + ".id");
+        if (canonical.isFile()) {
+            String identity = "|scene-v3|" + canonical.length() + "|" + canonical.lastModified();
+            syncSubjectMirror(directory, canonical, cachedSubject, cachedMeta, identity);
+            return new SubjectSource(canonical.getPath(), canonical.getPath(), identity);
+        }
+        if (cachedSubject.isFile() && cachedMeta.isFile()) {
+            String identity = new String(
+                    java.nio.file.Files.readAllBytes(cachedMeta.toPath()), StandardCharsets.UTF_8);
+            if (!identity.isEmpty()) {
+                return new SubjectSource(canonical.getPath(), cachedSubject.getPath(), identity);
+            }
+        }
+        throw new IOException("Subject file missing");
+    }
+
+    private static void syncSubjectMirror(File directory, File source, File cachedSubject,
+            File cachedMeta, String identity) {
+        try {
+            if (!directory.isDirectory() && !directory.mkdirs()) return;
+            String existing = cachedMeta.isFile() ? new String(
+                    java.nio.file.Files.readAllBytes(cachedMeta.toPath()), StandardCharsets.UTF_8)
+                    : null;
+            if (!identity.equals(existing) || !cachedSubject.isFile()) {
+                File tmpSubject = new File(directory, cachedSubject.getName() + ".tmp");
+                try (FileInputStream in = new FileInputStream(source);
+                        java.io.FileOutputStream out = new java.io.FileOutputStream(tmpSubject)) {
+                    byte[] buffer = new byte[16384];
+                    int n;
+                    while ((n = in.read(buffer)) != -1) out.write(buffer, 0, n);
+                }
+                if (!tmpSubject.renameTo(cachedSubject)) {
+                    tmpSubject.delete();
+                    return;
+                }
+                java.nio.file.Files.write(
+                        cachedMeta.toPath(), identity.getBytes(StandardCharsets.UTF_8));
+            }
+            cachedSubject.setLastModified(System.currentTimeMillis());
+            cachedMeta.setLastModified(System.currentTimeMillis());
+            File[] old = directory.listFiles((dir, name) -> name.startsWith("subject-")
+                    && name.endsWith(".png"));
+            if (old != null && old.length > 2) {
+                java.util.Arrays.sort(old, java.util.Comparator.comparingLong(File::lastModified));
+                for (int i = 0; i < old.length - 2; i++) {
+                    if (!old[i].equals(cachedSubject)) {
+                        String idName = old[i].getName().replace(".png", ".id");
+                        old[i].delete();
+                        new File(directory, idName).delete();
+                    }
+                }
+            }
+        } catch (IOException e) {
+            Log.w("SpatialWallpaper", "Could not mirror depth subject to DE storage", e);
         }
     }
 

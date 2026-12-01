@@ -78,6 +78,11 @@ class GalleryEffectService : WallpaperService() {
                     when (intent.action) {
                         Intent.ACTION_SCREEN_OFF -> showLocked()
                         Intent.ACTION_USER_PRESENT -> unlock()
+                        Intent.ACTION_USER_UNLOCKED -> {
+                            store.migrateOnUnlock()
+                            loadScene()
+                            draw(forceGlass = true)
+                        }
                     }
                 }
             }
@@ -104,6 +109,7 @@ class GalleryEffectService : WallpaperService() {
             registerReceiver(screenReceiver, IntentFilter().apply {
                 addAction(Intent.ACTION_SCREEN_OFF)
                 addAction(Intent.ACTION_USER_PRESENT)
+                addAction(Intent.ACTION_USER_UNLOCKED)
             }, RECEIVER_EXPORTED)
         }
 

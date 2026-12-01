@@ -5,6 +5,7 @@ import android.content.SharedPreferences
 import android.graphics.Bitmap
 import android.graphics.ImageDecoder
 import android.net.Uri
+import android.os.UserManager
 import android.util.Log
 import java.io.File
 import java.io.FileOutputStream
@@ -18,8 +19,11 @@ import org.lunaris.lockstyles.settings.PresetSettings
 /** Saved lock screens, added wallpaper packs and what the live wallpaper should draw. */
 class GalleryStore private constructor(private val context: Context) {
 
+    private val storage = context.createDeviceProtectedStorageContext()
     private val prefs: SharedPreferences =
-        context.getSharedPreferences("wallpaper_gallery", Context.MODE_PRIVATE)
+        storage.getSharedPreferences("wallpaper_gallery", Context.MODE_PRIVATE)
+    private val galleryDir: File
+        get() = File(storage.filesDir, "gallery")
     private val listeners = mutableListOf<() -> Unit>()
     private val pendingPhotos = mutableMapOf<String, Int>()
     // Held strongly: SharedPreferences only keeps a weak reference.
@@ -27,8 +31,65 @@ class GalleryStore private constructor(private val context: Context) {
         SharedPreferences.OnSharedPreferenceChangeListener { _, _ -> listeners.forEach { it() } }
 
     init {
+        migrateCeToDe()
         migrateExtraInfoSettings()
         prefs.registerOnSharedPreferenceChangeListener(prefsListener)
+    }
+
+    @Synchronized
+    fun migrateCeToDe(): Boolean {
+        if (prefs.getBoolean(KEY_DE_MIGRATED, false)) return false
+        val userManager = context.getSystemService(UserManager::class.java)
+        if (userManager != null && !userManager.isUserUnlocked) return false
+        val ceDir = File(context.filesDir, "gallery")
+        val deDir = galleryDir
+        if (ceDir.isDirectory) {
+            deDir.mkdirs()
+            ceDir.listFiles()?.forEach { src ->
+                if (src.isFile) {
+                    val dst = File(deDir, src.name)
+                    if (!dst.exists() || dst.length() == 0L) {
+                        runCatching { src.copyTo(dst, overwrite = true) }
+                    }
+                }
+            }
+        }
+        val cePrefs = context.getSharedPreferences("wallpaper_gallery", Context.MODE_PRIVATE)
+        val editor = prefs.edit()
+        val cePrefix = ceDir.absolutePath
+        val dePrefix = deDir.absolutePath
+        var copied = false
+        for (key in listOf(KEY_LOCK_SCREENS, KEY_LIVE_LOCK, KEY_LIVE_HOME)) {
+            val raw = prefs.getString(key, null) ?: cePrefs.getString(key, null)
+            if (raw != null) {
+                val fixed = raw.replace(cePrefix, dePrefix)
+                if (prefs.getString(key, null) != fixed) {
+                    editor.putString(key, fixed)
+                    copied = true
+                }
+            }
+        }
+        if (!prefs.contains(KEY_CURRENT)) cePrefs.getString(KEY_CURRENT, null)?.let {
+            editor.putString(KEY_CURRENT, it); copied = true
+        }
+        if (!prefs.contains(KEY_PACKS)) cePrefs.getStringSet(KEY_PACKS, null)?.let {
+            editor.putStringSet(KEY_PACKS, it.toSet()); copied = true
+        }
+        if (!prefs.contains(KEY_SHUFFLE_INDEX) && cePrefs.contains(KEY_SHUFFLE_INDEX)) {
+            editor.putInt(KEY_SHUFFLE_INDEX, cePrefs.getInt(KEY_SHUFFLE_INDEX, 0)); copied = true
+        }
+        if (!prefs.contains(KEY_SHUFFLE_AT) && cePrefs.contains(KEY_SHUFFLE_AT)) {
+            editor.putLong(KEY_SHUFFLE_AT, cePrefs.getLong(KEY_SHUFFLE_AT, 0)); copied = true
+        }
+        editor.putBoolean(KEY_DE_MIGRATED, true).commit()
+        return copied
+    }
+
+    fun migrateOnUnlock() {
+        if (migrateCeToDe()) {
+            migrateExtraInfoSettings()
+            listeners.toList().forEach { it() }
+        }
     }
 
     private fun migrateExtraInfoSettings() {
@@ -213,7 +274,7 @@ class GalleryStore private constructor(private val context: Context) {
     fun importBitmap(bitmap: Bitmap): String? {
         var file: File? = null
         return try {
-            val dir = File(context.filesDir, "gallery").apply { mkdirs() }
+            val dir = galleryDir.apply { mkdirs() }
             val destination = File(dir, "${UUID.randomUUID()}.jpg")
             file = destination
             retainImportedPhotos(listOf(destination.absolutePath))
@@ -245,7 +306,7 @@ class GalleryStore private constructor(private val context: Context) {
             if (count <= 1) pendingPhotos.remove(path) else pendingPhotos[path] = count - 1
         }
         val used = usedPhotos()
-        val dir = File(context.filesDir, "gallery")
+        val dir = galleryDir
         paths.forEach { path ->
             val file = File(path)
             if (file.parentFile == dir && path !in used) file.delete()
@@ -260,7 +321,7 @@ class GalleryStore private constructor(private val context: Context) {
     @Synchronized
     fun pruneImportedPhotos() {
         val used = usedPhotos()
-        File(context.filesDir, "gallery").listFiles()?.forEach {
+        galleryDir.listFiles()?.forEach {
             if (it.absolutePath !in used) it.delete()
         }
     }
@@ -274,6 +335,15 @@ class GalleryStore private constructor(private val context: Context) {
         private const val KEY_LIVE_HOME = "live_home"
         private const val KEY_SHUFFLE_INDEX = "shuffle_index"
         private const val KEY_SHUFFLE_AT = "shuffle_at"
+        private const val KEY_DE_MIGRATED = "de_migrated"
+
+        fun resolvePhotoPath(context: Context, path: String): String {
+            val file = File(path)
+            if (file.isFile) return path
+            val deDir = File(context.createDeviceProtectedStorageContext().filesDir, "gallery")
+            val deCandidate = File(deDir, file.name)
+            return if (deCandidate.isFile) deCandidate.absolutePath else path
+        }
 
         const val PACK_EMOJI = "emoji"
         const val PACK_KALEIDOSCOPE = "kaleidoscope"
