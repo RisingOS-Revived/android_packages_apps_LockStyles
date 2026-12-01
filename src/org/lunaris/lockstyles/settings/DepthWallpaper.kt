@@ -13,8 +13,8 @@ import android.util.Log
 /** The extraction service remains in Singularity; both LockStyle entry points use its API. */
 object DepthWallpaper {
     private val SERVICE = ComponentName("com.android.settings",
-        "org.lunaris.settings.utils.WallpaperSubjectExtractorService")
-    private const val ACTION = "org.lunaris.intent.action.EXTRACT_DEPTH_SUBJECT_NOW"
+        "com.android.settings.utils.WallpaperSubjectExtractorService")
+    private const val ACTION = "com.android.intent.action.EXTRACT_DEPTH_SUBJECT_NOW"
 
     fun extractNow(context: Context): Boolean = runCatching {
         context.startService(Intent(ACTION).setComponent(SERVICE)) != null

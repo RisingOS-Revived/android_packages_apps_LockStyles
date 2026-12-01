@@ -349,9 +349,7 @@ object CustomClocks {
         (style in 1..92 && style != 18 && style != 25 && style != 33) || style == ClockDesign.STYLE
 
     private fun readWallpaperZoomEnabled(context: Context): Boolean = runCatching {
-        Settings.System.getInt(context.contentResolver, Settings.System.WALLPAPER_ZOOM_ENABLED, 1) != 0 &&
-            Settings.System.getInt(context.contentResolver,
-                Settings.System.LOCKSCREEN_WALLPAPER_ZOOM_ENABLED, 1) != 0
+        Settings.System.getInt(context.contentResolver, Settings.System.WALLPAPER_ZOOM_ENABLED, 1) != 0
     }.getOrDefault(true)
 
     fun refreshPreviewWallpaperZoom(context: Context) {

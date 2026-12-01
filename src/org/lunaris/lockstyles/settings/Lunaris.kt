@@ -54,7 +54,9 @@ object Lunaris {
 
     private fun themeUtils(context: Context): Any? =
         runCatching {
-            Class.forName(THEME_UTILS).getConstructor(Context::class.java).newInstance(context)
+            val clazz = Class.forName(THEME_UTILS)
+            runCatching { clazz.getMethod("getInstance", Context::class.java).invoke(null, context) }
+                .getOrElse { clazz.getConstructor(Context::class.java).newInstance(context) }
         }.onFailure { Log.w(TAG, "ThemeUtils is missing", it) }.getOrNull()
 
     /** Enables [packageName] in [category], or the target itself to turn the category off. */
