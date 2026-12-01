@@ -53,11 +53,14 @@ internal fun LockScreenPreviewLayout(
                 refreshVersion.intValue++
             }
         }
-        resolver.registerContentObserver(
-            Settings.System.getUriFor(Settings.System.WALLPAPER_ZOOM_ENABLED), false, observer)
-        resolver.registerContentObserver(ClockPreviewGeometry.URI, false, observer)
+        listOf(
+            Settings.System.getUriFor(Settings.System.WALLPAPER_ZOOM_ENABLED),
+            ClockPreviewGeometry.URI,
+        ).forEach { uri ->
+            runCatching { resolver.registerContentObserver(uri, false, observer) }
+        }
         CustomClocks.refreshPreviewWallpaperZoom(context)
-        onDispose { resolver.unregisterContentObserver(observer) }
+        onDispose { runCatching { resolver.unregisterContentObserver(observer) } }
     }
     LaunchedEffect(context, configuration, homeScreen, refreshVersion.intValue) {
         if (!homeScreen) withContext(Dispatchers.IO) { CustomClocks.refreshPreviewGeometry(context) }

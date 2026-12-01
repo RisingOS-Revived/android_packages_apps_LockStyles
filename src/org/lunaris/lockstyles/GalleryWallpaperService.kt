@@ -57,14 +57,14 @@ class GalleryWallpaperService : WallpaperService() {
         override fun onCreate(surfaceHolder: SurfaceHolder) {
             super.onCreate(surfaceHolder)
             store.addListener(onStoreChanged)
-            contentResolver.registerContentObserver(WEATHER_URI, true, weatherObserver)
+            runCatching { contentResolver.registerContentObserver(WEATHER_URI, true, weatherObserver) }
             registerReceiver(unlockReceiver, IntentFilter(Intent.ACTION_USER_UNLOCKED), RECEIVER_NOT_EXPORTED)
             refreshWeather()
         }
 
         override fun onDestroy() {
             store.removeListener(onStoreChanged)
-            contentResolver.unregisterContentObserver(weatherObserver)
+            runCatching { contentResolver.unregisterContentObserver(weatherObserver) }
             unregisterReceiver(unlockReceiver)
             handler.removeCallbacksAndMessages(null)
             thread.quitSafely()
