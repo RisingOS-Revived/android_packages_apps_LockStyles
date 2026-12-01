@@ -98,9 +98,9 @@ internal fun AppWidgetStateProvider(content: @Composable () -> Unit) {
             override fun onChange(selfChange: Boolean) { state.refresh() }
         }
         val resolver = context.contentResolver
-        resolver.registerContentObserver(WidgetContract.URI, true, observer)
+        runCatching { resolver.registerContentObserver(WidgetContract.URI, true, observer) }
         for (key in listOf(WidgetContract.CONFIG, WidgetContract.ENABLED)) {
-            resolver.registerContentObserver(Settings.Secure.getUriFor(key), false, observer)
+            runCatching { resolver.registerContentObserver(Settings.Secure.getUriFor(key), false, observer) }
         }
         val events = LifecycleEventObserver { _, event ->
             when (event) {
@@ -112,7 +112,7 @@ internal fun AppWidgetStateProvider(content: @Composable () -> Unit) {
         lifecycle.addObserver(events)
         if (lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) state.connect()
         onDispose {
-            resolver.unregisterContentObserver(observer)
+            runCatching { resolver.unregisterContentObserver(observer) }
             lifecycle.removeObserver(events)
             state.disconnect()
         }
