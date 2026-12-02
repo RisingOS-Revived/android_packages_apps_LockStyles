@@ -37,6 +37,7 @@ import androidx.compose.material.icons.rounded.Image
 import androidx.compose.material.icons.rounded.Layers
 import androidx.compose.material.icons.rounded.MoreHoriz
 import androidx.compose.material.icons.rounded.MusicNote
+import androidx.compose.material.icons.rounded.Notifications
 import androidx.compose.material.icons.rounded.RestartAlt
 import androidx.compose.material.icons.rounded.Schedule
 import androidx.compose.material.icons.rounded.Visibility
@@ -315,6 +316,8 @@ private val CREDITS = listOf(
 private fun ClockPage(open: (Page) -> Unit, back: () -> Unit) {
     val s = strings()
     val context = LocalContext.current
+    val compactNotifs by Keys.NOTIF_ICONS_COMPACT.state()
+    val notifAlign by Keys.NOTIF_ICONS_ALIGNMENT.state()
 
     // The clock's style, colours, size and animations belong to each lock screen, so they're
     // set in its Customise screen; this page keeps what's the same for all of them.
@@ -339,7 +342,28 @@ private fun ClockPage(open: (Page) -> Unit, back: () -> Unit) {
             },
         ))
         item { ClockFontPicker() }
-        group(null, listOf(
+        group(s(R.string.lockscreen_notif_icons_category), Icons.Rounded.Notifications, listOf(
+            switchRow(s(R.string.lockscreen_notif_icons_compact_title),
+                s(R.string.lockscreen_notif_icons_compact_summary), Keys.NOTIF_ICONS_COMPACT),
+            choiceRow(s(R.string.lockscreen_notif_icons_alignment_title), Keys.NOTIF_ICONS_ALIGNMENT,
+                listOf(
+                    0 to s(R.string.lockscreen_notif_icons_align_left),
+                    1 to s(R.string.lockscreen_notif_icons_align_center),
+                    2 to s(R.string.lockscreen_notif_icons_align_right),
+                ), enabled = compactNotifs),
+            choiceRow(s(R.string.lockscreen_notif_icons_style_title), Keys.NOTIF_ICONS_STYLE,
+                listOf(
+                    0 to s(R.string.lockscreen_notif_icons_style_pill),
+                    1 to s(R.string.lockscreen_notif_icons_style_circles),
+                    2 to s(R.string.lockscreen_notif_icons_style_clean),
+                ), enabled = compactNotifs),
+            sliderRow(s(R.string.lockscreen_notif_icons_offset_y_title),
+                s(R.string.lockscreen_notif_icons_offset_y_summary),
+                Keys.NOTIF_ICONS_OFFSET_Y, -120..180, step = 2, unit = " dp", enabled = compactNotifs),
+            sliderRow(s(R.string.lockscreen_notif_icons_margin_x_title),
+                s(R.string.lockscreen_notif_icons_margin_x_summary),
+                Keys.NOTIF_ICONS_MARGIN_X, 0..64, step = 2, unit = " dp",
+                enabled = compactNotifs && notifAlign != 1),
             switchRow(s(R.string.notifications_above_clock_title),
                 s(R.string.notifications_above_clock_summary), Keys.NOTIFICATIONS_ABOVE_CLOCK),
         ))

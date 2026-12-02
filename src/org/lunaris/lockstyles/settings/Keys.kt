@@ -31,7 +31,7 @@ object Keys {
     val SCRIM_TRANSPARENT = Bool(SECURE, "keyguard_scrim_transparent", true)
 
     // Weather
-    val SMARTSPACE = Bool(SECURE, "lockscreen_smartspace_enabled", true)
+    val SMARTSPACE = Bool(SECURE, "lockscreen_weather_enabled", true)
     val WEATHER = Bool(SYSTEM, "lockscreen_weather_enabled", false)
     val WEATHER_LOCATION = Bool(SYSTEM, "lockscreen_weather_location", false)
     val WEATHER_TEXT = Bool(SYSTEM, "lockscreen_weather_text", true)
@@ -50,6 +50,11 @@ object Keys {
     // Clock
     // The clock's style, colours, size and animations are the gallery's, in CustomClocks.
     val NOTIFICATIONS_ABOVE_CLOCK = Bool(SECURE, "lock_screen_notifications_above_clock", false)
+    val NOTIF_ICONS_COMPACT = Bool(SECURE, "lock_screen_notification_minimalism", true)
+    val NOTIF_ICONS_ALIGNMENT = Num(SYSTEM, "lockscreen_notif_icons_alignment", 0)
+    val NOTIF_ICONS_STYLE = Num(SYSTEM, "lockscreen_notif_icons_style", 0)
+    val NOTIF_ICONS_OFFSET_Y = Num(SYSTEM, "lockscreen_notif_icons_offset_y", 0)
+    val NOTIF_ICONS_MARGIN_X = Num(SYSTEM, "lockscreen_notif_icons_margin_x", 0)
     val DYNAMIC_CLOCK = Bool(SECURE, DynamicClockSettings.ENABLED, false)
     val AOD_IMAGE = Bool(SYSTEM, "custom_aod_image_enabled", false)
     val AOD_IMAGE_URI = Text(SYSTEM, "custom_aod_image_uri", null)
