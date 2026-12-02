@@ -409,4 +409,19 @@
     <string name="udfps_custom_icon_save_failed">Could not save the selected fingerprint icon.</string>
     <string name="depthwall_clear_subject_confirm_message">This will remove the current depth wallpaper subject image. Continue?</string>
     <string name="systemui_restart_process">Restarting SystemUI to apply changes...</string>
+    <string name="lockscreen_notif_icons_category">Notification icons</string>
+    <string name="lockscreen_notif_icons_compact_title">Compact icons on lock screen</string>
+    <string name="lockscreen_notif_icons_compact_summary">Group lock screen notifications into a compact icon bar</string>
+    <string name="lockscreen_notif_icons_alignment_title">Icon bar alignment</string>
+    <string name="lockscreen_notif_icons_align_left">Left</string>
+    <string name="lockscreen_notif_icons_align_center">Center</string>
+    <string name="lockscreen_notif_icons_align_right">Right</string>
+    <string name="lockscreen_notif_icons_style_title">Icon bar style</string>
+    <string name="lockscreen_notif_icons_style_pill">Pill</string>
+    <string name="lockscreen_notif_icons_style_circles">Circles</string>
+    <string name="lockscreen_notif_icons_style_clean">Clean</string>
+    <string name="lockscreen_notif_icons_offset_y_title">Vertical offset</string>
+    <string name="lockscreen_notif_icons_offset_y_summary">Move the icon bar up or down on the lock screen</string>
+    <string name="lockscreen_notif_icons_margin_x_title">Horizontal margin</string>
+    <string name="lockscreen_notif_icons_margin_x_summary">Side inset when aligned left or right</string>
 </resources>
