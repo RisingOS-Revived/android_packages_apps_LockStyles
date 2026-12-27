@@ -404,4 +404,9 @@
     <string name="udfps_custom_icon_selected">Ícone personalizado aplicado</string>
     <string name="depthwall_clear_subject_confirm_message">Isso removerá a imagem atual do assunto do papel de parede de profundidade. Continuar?</string>
     <string name="systemui_restart_process">Reiniciando a SystemUI para aplicar as alterações...</string>
+    <string name="depthwall_spatial_effect_summary">Dê profundidade e perspectiva ao seu papel de parede estático ao inclinar o celular. Preparar um novo papel de parede pode levar um momento.</string>
+    <string name="depthwall_spatial_effect_title">Efeito espacial 3D</string>
+    <string name="depthwall_spatial_sensitivity_summary">Ajuste a quantidade de movimento no efeito 3D do papel de parede</string>
+    <string name="depthwall_spatial_sensitivity_title">Sensibilidade do efeito 3D</string>
+    <string name="udfps_custom_icon_save_failed">Não foi possível salvar o ícone de impressão digital selecionado.</string>
 </resources>

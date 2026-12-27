@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="extra_info_title">Widgets de informações extras</string>
+    <string name="extra_info_summary">Escolha designs do ClockMorph em linhas ou posicione até cinco em qualquer lugar da tela de bloqueio. Substitui os widgets de informações do dispositivo enquanto estiver ativado.</string>
+    <string name="extra_info_blur">Desfocar fundos dos widgets</string>
+    <string name="extra_info_blur_summary">Suavizar o papel de parede atrás dos cartões de widgets</string>
+    <string name="extra_info_preview">Pré-visualização dos widgets · dados de exemplo</string>
+    <string name="extra_info_empty">Escolha widgets para uma das linhas para começar</string>
+    <string name="extra_info_capacity">Espaços por linha</string>
+    <string name="extra_info_slots">%1$d espaços</string>
+    <string name="extra_info_layout_hint">Widgets pequenos usam um espaço, widgets largos usam dois e widgets em linha preenchem uma linha. Remova um widget antes de reduzir uma linha cheia de cinco espaços para quatro.</string>
+    <string name="extra_info_row">Linha %1$d · %2$d/%3$d espaços</string>
+    <string name="extra_info_choose">Escolher widgets</string>
+    <string name="extra_info_move_before">Mover para antes na linha</string>
+    <string name="extra_info_move_after">Mover para depois na linha</string>
+    <string name="extra_info_remove">Remover %1$s</string>
+    <string name="extra_info_picker_hint">Toque em um design para adicioná-lo a esta linha. Toque em um design selecionado para removê-lo. Designs que não cabem ficam esmaecidos.</string>
+    <string name="extra_info_selected">Selecionado na linha %1$d</string>
+    <string name="extra_info_mode">Posicionamento</string>
+    <string name="extra_info_mode_rows">Duas linhas</string>
+    <string name="extra_info_mode_independent">Independente</string>
+    <string name="extra_info_independent_hint">Posicione até cinco widgets em qualquer lugar, inclusive sobre o relógio. O relógio, as notificações e outros elementos mantêm suas posições. Seu layout de duas linhas é salvo separadamente.</string>
+    <string name="extra_info_edit_positions">Editar posições e tamanhos dos widgets</string>
+    <string name="extra_info_editor_title">Organizar widgets</string>
+    <string name="extra_info_editor_hint">Arraste um widget para movê-lo. Selecione um abaixo para ajustar o tamanho ou a posição, ou removê-lo. A pré-visualização usa dados de exemplo.</string>
+    <string name="extra_info_widget_count">%1$d / %2$d widgets</string>
+    <string name="extra_info_add_widget">Adicionar widget</string>
+    <string name="extra_info_limit">Máximo de 5 widgets</string>
+    <string name="extra_info_save">Salvar</string>
+    <string name="extra_info_size">Tamanho</string>
+    <string name="extra_info_horizontal">Horizontal</string>
+    <string name="extra_info_vertical">Vertical</string>
+    <string name="extra_info_front">Trazer para a frente</string>
+    <string name="extra_info_select_hint">Adicione um widget e depois arraste-o para qualquer lugar da pré-visualização.</string>
+    <string name="extra_info_picker_independent_hint">Escolha um design para adicionar à pré-visualização. Até cinco widgets podem ser posicionados de forma independente.</string>
+</resources>

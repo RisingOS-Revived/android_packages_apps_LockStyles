@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dynamic_clock_title">Relógio dinâmico</string>
+    <string name="dynamic_clock_summary">Mostrar o relógio pequeno com notificações e o relógio grande quando as notificações forem limpas</string>
+    <string name="dynamic_clock_small_title">Relógio pequeno</string>
+    <string name="dynamic_clock_large_title">Relógio grande</string>
+    <string name="dynamic_clock_small_summary">Layout exibido quando as notificações da tela de bloqueio estão visíveis</string>
+    <string name="dynamic_clock_use_big">Usar relógio grande</string>
+    <string name="dynamic_clock_use_big_summary">Copie o relógio grande na mesma posição e depois ajuste o tamanho ou o esticamento dele. Os dígitos correspondentes se esticam ou comprimem suavemente quando as notificações mudam.</string>
+    <string name="dynamic_clock_large_summary">Layout exibido quando não há notificações na tela de bloqueio</string>
+    <string name="dynamic_clock_edit">Editar layout</string>
+    <string name="dynamic_clock_aod_summary">Com o Relógio dinâmico ativado, salvar um design grande do Clock Maker também o seleciona no Clock Maker principal, onde você pode editar o layout do AOD dele.</string>
+    <string name="dynamic_clock_small_maker">Clock Maker pequeno</string>
+    <string name="dynamic_clock_large_maker">Clock Maker grande</string>
+    <string name="dynamic_clock_import_font">Importar fonte</string>
+    <string name="dynamic_clock_font_failed">Não foi possível importar esta fonte</string>
+    <string name="dynamic_clock_save_failed">Não foi possível salvar os layouts do relógio</string>
+    <string name="dynamic_clock_base_title">Relógio base e do AOD</string>
+</resources>

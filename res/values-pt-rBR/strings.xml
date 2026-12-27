@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 Lunaris-AOSP
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="lock_settings">Configurações da tela de bloqueio</string>
+    <string name="apply_change">Aplicar</string>
+    <string name="slider_decrease">Diminuir %1$s</string>
+    <string name="slider_increase">Aumentar %1$s</string>
+    <string name="gallery_applied">Tela de bloqueio aplicada</string>
+    <string name="clock_style_in_gallery">Estilo do relógio</string>
+    <string name="clock_style_in_gallery_summary">Estilo, cor e tamanho, definidos para cada tela de bloqueio em Personalizar</string>
+    <string name="notifications_above_clock_title">Notificações acima do relógio</string>
+    <string name="notifications_above_clock_summary">Mostrar notificações perto do topo da tela de bloqueio, sobre relógios personalizados, para que estilos em tela cheia não as empurrem para fora da tela</string>
+    <string name="depth_in_gallery">Ative a profundidade para o papel de parede atual aqui, ou para uma tela de bloqueio de foto salva em Personalizar. Os ajustes de posição e desvanecimento se aplicam a todos os papéis de parede com profundidade.</string>
+    <string name="credits_title">Créditos</string>
+    <string name="credits_wallwidgy">Papéis de parede, do WallWidgy</string>
+    <string name="credits_gallery">A galeria de tela de bloqueio em estilo iOS, do PenguinOS</string>
+    <string name="credits_singularity">Configurações da tela de bloqueio, do Singularity</string>
+    <string name="credits_ax_blur">O material de desfoque de vidro, do ax_blur do AxionOS</string>
+    <string name="clock_font_default">Padrão</string>
+    <string name="clock_digit_alignment_title">Alinhamento dos dígitos</string>
+    <string name="clock_digit_alignment_font">Espaçamento da fonte</string>
+    <string name="clock_digit_alignment_center">Dígitos centralizados</string>
+    <string name="clock_digit_alignment_edges">Bordas externas fixas</string>
+    <string name="depthwall_extract_unavailable">O extrator de assunto das Configurações não está disponível</string>
+    <string name="depthwall_subject_save_failed">Não foi possível salvar a imagem do assunto. Sua imagem anterior permanece inalterada.</string>
+    <string name="depthwall_apply_failed">Papel de parede aplicado, mas a extração de profundidade não foi concluída. Tente novamente nas configurações de Papel de parede com profundidade.</string>
+    <string name="gallery_apply_failed">Não foi possível aplicar o papel de parede. Tente novamente.</string>
+    <string name="depth_wallpaper_offset_x_title">Posição horizontal do assunto</string>
+    <string name="depth_wallpaper_offset_y_title">Posição vertical do assunto</string>
+    <string name="custom_clock_rotation_title">Rotação do relógio</string>
+    <string name="clock_tilt_x_title">Inclinação em torno do eixo horizontal</string>
+    <string name="clock_tilt_y_title">Inclinação em torno do eixo vertical</string>
+    <string name="clock_parallax_title">Inclinação de paralaxe 3D</string>
+    <string name="clock_parallax_summary">Inclinar o relógio suavemente com o movimento do celular. Desativado no Always On Display.</string>
+    <string name="clock_parallax_intensity_title">Intensidade da inclinação 3D</string>
+    <string name="lock_screen_custom_clock_hyper_blur_title">Mistura de cor do desfoque</string>
+    <string name="wallpaper_colour_hex">Cor hexadecimal (RRGGBB)</string>
+    <string name="gallery_clock_colour_hex">Cor hexadecimal (RRGGBB ou AARRGGBB)</string>
+    <string name="depthwall_extracting_toast">Extraindo assunto do papel de parede…</string>
+</resources>
