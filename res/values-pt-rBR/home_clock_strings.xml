@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_clock_title">Usar na tela inicial</string>
+    <string name="home_clock_summary">Mostrar este relógio sobre o papel de parede, atrás do Glance, dos widgets e dos ícones. Disponível com o launcher Lunaris.</string>
+    <string name="home_clock_use_small">Usar relógio pequeno</string>
+    <string name="home_clock_use_small_summary">Usar o layout pequeno do Relógio dinâmico na tela inicial.</string>
+    <string name="home_clock_main_page_only">Somente na página inicial principal</string>
+    <string name="home_clock_main_page_only_summary">Mostrar o relógio somente na página principal da tela inicial e ocultá-lo ao deslizar para outras páginas.</string>
+    <string name="home_clock_adjust">Pré-visualização do relógio da tela inicial</string>
+    <string name="home_clock_size">Tamanho do relógio da tela inicial</string>
+    <string name="home_clock_vertical">Posição vertical</string>
+    <string name="home_clock_horizontal">Posição horizontal</string>
+    <string name="home_clock_match_lock">Igualar tamanho e posição da tela de bloqueio</string>
+</resources>

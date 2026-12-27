@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_widget_browse">Visualize, adicione e organize widgets dos seus apps</string>
+    <string name="app_widget_show">Mostrar widgets de apps</string>
+    <string name="app_widget_picker_summary">Escolha um widget para adicionar à tela de bloqueio.</string>
+    <string name="app_widget_search">Pesquisar apps e widgets</string>
+    <string name="app_widget_count">Widgets: %1$d</string>
+    <string name="app_widget_dimensions">%1$d × %2$d</string>
+    <string name="app_widget_no_results">Nenhum app ou widget correspondente</string>
+    <string name="app_widget_no_preview">Pré-visualização indisponível</string>
+    <string name="app_widget_back">Voltar aos widgets de apps</string>
+    <string name="app_widget_close">Fechar widgets de apps</string>
+</resources>

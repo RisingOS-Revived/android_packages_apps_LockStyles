@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="info_background_title">Fundo dos widgets de informações</string>
+    <string name="info_background_design">Design original</string>
+    <string name="info_background_ax_blur">Desfoque AX</string>
+    <string name="info_background_liquid_glass">Vidro Líquido</string>
+    <string name="info_background_glass_help">Ajuste o vidro nos cartões de widgets. A tonalidade acompanha a cor do seu widget. Estas configurações se aplicam tanto às linhas quanto aos widgets independentes.</string>
+</resources>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="clock_glass_material">Vidro líquido</string>
+    <string name="clock_glass_date_material">Vidro líquido da data</string>
+    <string name="clock_glass_tint_help">O vidro acompanha o papel de parede. A opacidade da cor mistura a cor de texto selecionada. A tonalidade suave da borda vai do branco às cores do papel de parede.</string>
+    <string name="clock_glass_blur_radius">Desfoque do vidro</string>
+    <string name="clock_glass_glyph_blur">Suavidade das bordas do texto</string>
+    <string name="clock_glass_tint_opacity">Opacidade da cor</string>
+    <string name="clock_glass_contrast">Reforço de contraste</string>
+    <string name="clock_glass_rim_strength">Intensidade da luz da borda</string>
+    <string name="clock_glass_rim_rotation">Rotação da luz da borda</string>
+    <string name="clock_glass_soft_rim_strength">Intensidade da borda suave</string>
+    <string name="clock_glass_soft_rim_width">Largura da borda suave</string>
+    <string name="clock_glass_soft_rim_tint">Tonalidade da borda suave</string>
+    <string name="clock_glass_refraction">Intensidade da refração</string>
+    <string name="clock_glass_refraction_width">Largura da refração</string>
+    <string name="clock_glass_chromatic">Aberração cromática</string>
+    <string name="clock_glass_shadow">Intensidade da sombra do vidro</string>
+    <string name="clock_glass_rim_width">Espessura da borda</string>
+    <string name="clock_glass_black_border">Borda preta</string>
+    <string name="clock_glass_black_border_strength">Intensidade da borda preta</string>
+    <string name="clock_glass_separate_clock">Separar refração e borda do relógio</string>
+    <string name="clock_glass_clock_refraction">Intensidade da refração do relógio</string>
+    <string name="clock_glass_clock_refraction_width">Largura da refração do relógio</string>
+    <string name="clock_glass_clock_rim">Luz da borda do relógio</string>
+    <string name="clock_glass_separate_date">Separar o visual da data</string>
+    <string name="clock_glass_separate_date_refraction">Separar refração e borda da data</string>
+    <string name="clock_glass_date_refraction">Intensidade da refração da data</string>
+    <string name="clock_glass_date_refraction_width">Largura da refração da data</string>
+    <string name="clock_glass_date_rim">Luz da borda da data</string>
+    <string name="clock_glass_reset">Redefinir o visual do vidro</string>
+</resources>
